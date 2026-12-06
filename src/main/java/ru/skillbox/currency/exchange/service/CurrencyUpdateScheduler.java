@@ -8,7 +8,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CurrencyUpdateScheduler {
     private final CurrencyUpdateService currencyUpdateService;
-    @Scheduled(cron = "0 0 * * * ?")
+
+    @Scheduled(cron = "0 */5 * * * ?")
     public void updateCurrenciesHourly() {
         currencyUpdateService.updateCurrencies();
     }

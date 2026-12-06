@@ -8,8 +8,7 @@ import java.util.Optional;
 
 public interface CurrencyRepository extends JpaRepository<Currency, Long> {
 
-    Currency findByIsoNumCode(String isoNumCode);
-    List<Currency> findAll();
+    Optional<Currency> findByIsoNumCode(String isoNumCode);
 
-    Optional<Currency> findByIsoLiteralCode(String charCode);
+    List<Currency> findAll();
 }

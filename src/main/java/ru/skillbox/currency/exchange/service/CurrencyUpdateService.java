@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.skillbox.currency.exchange.dto.response.CurrencyResponse;
 import ru.skillbox.currency.exchange.entity.Currency;
 import ru.skillbox.currency.exchange.integration.CbrClient;
 import ru.skillbox.currency.exchange.integration.dto.Valute;
@@ -20,14 +21,15 @@ public class CurrencyUpdateService {
 
     @Transactional
     public void updateCurrencies() {
-        List<Valute> currencies;
+        CurrencyResponse response;
         try {
-            currencies = cbrClient.fetchCurrencies();
+            response = cbrClient.fetchCurrencies();
         } catch (Exception e) {
             log.error("Unable to get data from CBR API", e);
             return;
         }
-        if (currencies == null || currencies.isEmpty()) {
+        if (response == null || response.getCurrencies() == null
+                || response.getCurrencies().isEmpty()) {
             log.warn("CBR API returned empty list");
             return;
         }
@@ -35,6 +37,7 @@ public class CurrencyUpdateService {
         int created = 0;
         int updated = 0;
 
+        List<Valute> currencies = response.getCurrencies();
         for (Valute valute : currencies) {
             Double rate = parseRate(valute.getValue());
             if (rate == null) {
@@ -42,16 +45,16 @@ public class CurrencyUpdateService {
                 continue;
             }
 
-            Currency currency = currencyRepository.findByIsoLiteralCode(valute.getCharCode())
+            Currency currency = currencyRepository.findByIsoNumCode(valute.getNumCode())
                     .orElseGet(() -> {
                         Currency c = new Currency();
-                        c.setIsoLiteralCode(valute.getCharCode());
+                        c.setIsoNumCode(valute.getNumCode());
                         return c;
                     });
 
             boolean isNew = currency.getId() == null;
 
-            currency.setIsoNumCode(valute.getNumCode());
+            currency.setIsoLiteralCode(valute.getCharCode());
             currency.setNominal(valute.getNominal());
             currency.setName(valute.getName());
             currency.setValue(rate);
