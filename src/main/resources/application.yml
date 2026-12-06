@@ -4,7 +4,7 @@ server:
 spring:
   liquibase:
     enabled: true
-    drop-first: true
+    drop-first: false #true
     default-schema: public
     change-log: classpath:db/changelog_init.xml
 
@@ -16,8 +16,8 @@ spring:
   jpa:
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQL95Dialect
         show_sql: true
         hbm2ddl:
           auto: none
-
+XML:
+  "https://cbr.ru/scripts/XML_daily.asp"

@@ -1,11 +1,10 @@
 package ru.skillbox.currency.exchange.entity;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import javax.persistence.*;
 
 @Setter
 @Getter
@@ -29,6 +28,8 @@ public class Currency {
     private Double value;
 
     @Column(name = "iso_num_code")
-    private Long isoNumCode;
+    private String isoNumCode;
 
+    @Column(name = "iso_literal_code")
+    private String isoLiteralCode;
 }
